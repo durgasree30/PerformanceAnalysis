@@ -1,0 +1,36 @@
+CREATE TABLE Students (
+    Student_ID INT PRIMARY KEY,
+    Student_Name VARCHAR(50),
+    Department VARCHAR(30),
+    Marks INT
+);
+
+INSERT INTO Students VALUES
+(1, 'Arun', 'EEE', 85),
+(2, 'Priya', 'CSE', 92),
+(3, 'Kumar', 'ECE', 76),
+(4, 'Divya', 'EEE', 88),
+(5, 'Rahul', 'CSE', 65),
+(6, 'Meena', 'ECE', 95),
+(7, 'Anu', 'EEE', 72),
+(8, 'Vijay', 'CSE', 81);
+
+-- Display all students
+SELECT * FROM Students;
+
+-- Students scoring above 80
+SELECT * FROM Students
+WHERE Marks > 80;
+
+-- Arrange marks in descending order
+SELECT * FROM Students
+ORDER BY Marks DESC;
+
+-- Calculate average marks
+SELECT AVG(Marks) AS Average_Marks
+FROM Students;
+
+-- Department-wise average marks
+SELECT Department, AVG(Marks) AS Average_Marks
+FROM Students
+GROUP BY Department;
